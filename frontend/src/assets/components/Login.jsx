@@ -1,11 +1,13 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link ,useNavigate} from "react-router-dom";
 
 const Login = () => {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState(null);
   const [message, setMessage] = useState("");
+
+  const navigate = useNavigate();
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -31,8 +33,9 @@ const Login = () => {
         localStorage.setItem("username", data.user.username);
         localStorage.setItem("userId", data.user.id);
         setMessage(data.message || "Login Successfully");
-
         console.log("Login successful!");
+
+        navigate("/posts");
       } else {
         setError(data.detail || "Login failed. Please check your credentials.");
       }

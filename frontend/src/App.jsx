@@ -1,5 +1,6 @@
 import { Routes, Route } from "react-router-dom"
 import Login from "./assets/components/Login"
+import Dashboard from "./assets/components/Dashboard"
 
 function App() {
   
@@ -8,6 +9,7 @@ function App() {
     <>
       <Routes>
         <Route path="/" element = {< Login/>}/>
+        <Route path="/posts" element = {<Dashboard />} />
       </Routes>
     </>
   )
